@@ -2,7 +2,7 @@
 
 ## 2026-12-08 — Prototype 0.3 and Netlify project
 
-### Repository
+### Repository and hosting
 - GitHub: https://github.com/monty9772-jpg/vibe_creative_studio_
 - Branch: main
 - Netlify project: vibe-ai-creative-studio
@@ -23,10 +23,10 @@
 ## 2026-12-08 — AI provider gateway committed
 
 ### Added to source
-- `netlify/functions/ai-gateway.mjs`: server-side gateway. Provider API keys are read from Netlify environment variables and are not exposed to browser code.
+- `netlify/functions/ai-gateway.mjs`: server-side gateway. Provider API keys are read only from Netlify environment variables.
 - `ai-studio.js`: AI Production panel, provider readiness badges, workflow controls, job polling, and output previews.
 - `index.html`: loads the AI Production panel.
-- `PROJECT-LOG.md`: this project record.
+- Provider API keys are never placed in browser code.
 
 ### Workflows implemented in code
 - fal FLUX Pro text-to-image.
@@ -35,6 +35,13 @@
 - ElevenLabs audio isolation.
 - ElevenLabs text-to-speech.
 - Sync Labs lip-sync using publicly accessible HTTPS video and audio URLs.
+
+## 2026-12-08 — Build and deploy packaging
+
+- Added `scripts/build.mjs` and a minimal `package.json`.
+- Updated `netlify.toml` to build the front end into `dist`.
+- Configured Netlify Functions in `netlify/functions`, outside the published `dist` directory. This keeps function source files out of the public static deployment and allows Netlify to bundle the function separately.
+- For a local production deploy, run `npm run build` (or `npx netlify build`) and then `npx netlify deploy --prod` from the project root.
 
 ### Provider setup required
 Add these environment variables to the Netlify site:
@@ -50,13 +57,14 @@ No provider credentials have been supplied or configured yet. The gateway report
 - fal requests set `X-Fal-Store-IO: 0` to disable request-history payload storage. This does not by itself guarantee deletion of uploaded/generated CDN media or full zero retention.
 - Generated media is returned from provider URLs. A permanent cloud media library and cloud project storage are not yet implemented.
 
-### Important deployment note
-- A static drag-and-drop deploy publishes the front-end files but does not reliably build/package Netlify Functions from source.
-- To deploy the new serverless gateway, use Netlify continuous deployment from GitHub or run the Netlify CLI from the local project folder.
-- Production deployment of the new gateway and live provider calls are not yet verified.
+### Important deployment status
+- GitHub contains the new gateway, UI, and build packaging.
+- The latest code has not yet been deployed with Netlify Functions included.
+- A static drag-and-drop deploy is not the deployment method to use for this function-backed build; deploy from the project root with the Netlify CLI or connect GitHub continuous deployment.
+- Production deployment and live provider calls are not yet verified.
 
 ## Remaining milestones
-1. Deploy the GitHub commit with Netlify Functions included.
+1. Deploy the latest GitHub commit with Netlify Functions included.
 2. Add the three provider API keys as Netlify environment variables.
 3. Test image generation, image editing, image-to-video, audio cleanup, text-to-speech, and lip-sync with small sample files.
 4. Add direct-to-provider or cloud-storage uploads for large media.
