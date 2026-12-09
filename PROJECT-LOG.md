@@ -1,77 +1,127 @@
 # VIBE AI Creative Studio — Project Log
 
-## 2026-12-08 — Prototype 0.3 and Netlify project
+Last updated: 2026-12-09
 
-### Repository and hosting
-- GitHub: https://github.com/monty9772-jpg/vibe_creative_studio_
-- Branch: main
-- Netlify project: vibe-ai-creative-studio
-- Netlify site ID: 21522e46-6667-42e2-8b6d-f2f78420c6e1
-- User-confirmed production address: https://vibe-ai-creative-studio2.netlify.app
+## Repository and production
 
-### Prototype features
-- Responsive studio dashboard and navigation.
+- GitHub repository: https://github.com/monty9772-jpg/vibe_creative_studio_
+- Production branch: `main`
+- Local Git clone: `$HOME/Documents/VIBE-AI-Creative-Studio/vibe-github-sync`
+- Netlify project: `vibe-ai-creative-studio2`
+- Netlify project ID: `750abc24-ea9c-405a-bab6-ee97d4c0f21d`
+- Production URL: https://vibe-ai-creative-studio2.netlify.app
+- Netlify build command: `node scripts/build.mjs`
+- Publish directory: `dist`
+- Functions directory: `netlify/functions`
+
+## Current application capabilities
+
+- Responsive creative-studio dashboard and navigation.
 - Local image, video, and audio preview.
 - Identity-preservation control enabled by default.
 - Appearance controls for hair, wardrobe, lighting, environment, workflow, and enhancement.
-- Production brief preparation and activity log.
-- Project creation and reusable appearance presets.
+- Production brief preparation, project creation, and activity log.
+- Reusable appearance presets.
 - Browser-local persistence for projects, looks, and activity history using localStorage.
 - Temporary source media and object URLs are not persisted.
-- Browser-local records do not sync between devices or browsers.
+- Browser-local records do not sync across browsers or devices.
 
-## 2026-12-08 — AI provider gateway committed
+## AI production gateway
 
-### Added to source
-- `netlify/functions/ai-gateway.mjs`: server-side gateway. Provider API keys are read only from Netlify environment variables.
-- `ai-studio.js`: AI Production panel, provider readiness badges, workflow controls, job polling, and output previews.
-- `index.html`: loads the AI Production panel.
-- Provider API keys are never placed in browser code.
+Server-side Netlify function: `netlify/functions/ai-gateway.mjs`
 
-### Workflows implemented in code
+The AI Production panel is implemented in `ai-studio.js`. Provider credentials are read server-side and must never be placed in browser code.
+
+Implemented provider workflows:
 - fal FLUX Pro text-to-image.
 - fal FLUX Kontext image editing.
 - fal Kling 3 Pro image-to-video.
 - ElevenLabs audio isolation.
 - ElevenLabs text-to-speech.
-- Sync Labs lip-sync using publicly accessible HTTPS video and audio URLs.
+- Sync Labs lipsync-2 using publicly accessible HTTPS media URLs.
 
-## 2026-12-08 — Build and deploy packaging
-
-- Added `scripts/build.mjs` and a minimal `package.json`.
-- Updated `netlify.toml` to build the front end into `dist`.
-- Configured Netlify Functions in `netlify/functions`, outside the published `dist` directory. This keeps function source files out of the public static deployment and allows Netlify to bundle the function separately.
-- For a local production deploy, run `npm run build` (or `npx netlify build`) and then `npx netlify deploy --prod` from the project root.
-
-### Provider setup required
-Add these environment variables to the Netlify site:
+Environment variable names:
 - `FAL_KEY`
 - `ELEVENLABS_API_KEY`
 - `SYNC_API_KEY`
 
-No provider credentials have been supplied or configured yet. The gateway reports whether each key is present. Live generation cannot run until the keys are configured.
+Status and limitations:
+- The provider readiness endpoint previously reported all three provider credentials as present. Presence does not prove that provider authentication, account permissions, or generation jobs work.
+- No paid generation jobs have been submitted; provider workflows remain unverified end-to-end.
+- Do not submit paid tests until the owner confirms credits/budget are available.
+- Current browser uploads are limited to 3 MB.
+- Lip-sync requires publicly accessible HTTPS media URLs.
+- Generated media is returned through provider URLs; permanent cloud media storage is not implemented.
+- fal requests set `X-Fal-Store-IO: 0`; this is not a guarantee of zero retention across provider/CDN systems.
 
-### Upload and retention limits
-- Initial browser-upload workflows limit image/audio source files to 3 MB to stay within serverless request-size limits.
-- Lip-sync currently uses public HTTPS media URLs.
-- fal requests set `X-Fal-Store-IO: 0` to disable request-history payload storage. This does not by itself guarantee deletion of uploaded/generated CDN media or full zero retention.
-- Generated media is returned from provider URLs. A permanent cloud media library and cloud project storage are not yet implemented.
+## Build, deployment, and Git workflow
 
-### Important deployment status
-- GitHub contains the new gateway, UI, and build packaging.
-- The latest code has not yet been deployed with Netlify Functions included.
-- A static drag-and-drop deploy is not the deployment method to use for this function-backed build; deploy from the project root with the Netlify CLI or connect GitHub continuous deployment.
-- Production deployment and live provider calls are not yet verified.
+- Build packaging uses `scripts/build.mjs` and `netlify.toml`.
+- Netlify Functions are deployed from `netlify/functions`.
+- GitHub-to-Netlify continuous deployment was configured on 2026-12-09.
+- Netlify added a deploy key to the GitHub repository and configured GitHub notification webhooks.
+- Production branch: `main`.
+- Automatic deployments from GitHub branches and pull requests are enabled.
+- Verified production deployment: `6b19869e68242b573782a3ac`.
+- Verified deployed commit: `de4f643b221ac2aad31cfd68641b73e8762862dd`.
+- Verified deployment state: `ready`.
+- Verified deployment includes the `ai-gateway` function.
+- Netlify secret scan reported no matches in the deployed files.
 
-## Remaining milestones
-1. Deploy the latest GitHub commit with Netlify Functions included.
-2. Add the three provider API keys as Netlify environment variables.
-3. Test image generation, image editing, image-to-video, audio cleanup, text-to-speech, and lip-sync with small sample files.
-4. Add direct-to-provider or cloud-storage uploads for large media.
-5. Add user authentication, usage limits, billing controls, and persistent project/media storage before public customer access.
+Normal development workflow from the local clone:
 
-## Product requirement
-Identity preservation is ON by default and remains user-adjustable. The user must be able to change hair, wardrobe, lighting, and scene while retaining recognizable facial identity. UI controls must not imply that AI generation is available until a provider is actually configured.
+```bash
+cd "$HOME/Documents/VIBE-AI-Creative-Studio/vibe-github-sync"
+git add -A
+git commit -m "Describe the completed change"
+git push origin main
+```
 
-## Operating rule
-Keep this log updated with each meaningful code change, integration, deployment, and verified test. Do not mark a feature complete until it has been tested.
+A push to `main` triggers the configured Netlify deployment. Check the Netlify deploy status after important changes. Do not use the separate non-Git working folder as the source of truth.
+
+## Product requirements and operating constraints
+
+- Identity preservation is ON by default and remains user-adjustable.
+- Users must be able to change hair, wardrobe, lighting, and scene while retaining recognizable facial identity.
+- UI must not imply AI generation is available until provider setup and execution are actually verified.
+- Do not mark a feature complete until it has been tested.
+- Maintain this log for meaningful code changes, integrations, deployments, and verified tests.
+
+## Current product readiness
+
+This is a working prototype, not yet ready for public customer access. It does not yet have:
+- User authentication and account separation.
+- Persistent cloud project records and media storage.
+- Usage quotas, billing controls, and abuse protection.
+- Verified end-to-end provider generation tests.
+
+## Prioritized roadmap
+
+### P0 — Establish a dependable baseline
+- Keep the GitHub repository as the single source of truth.
+- Verify core dashboard navigation, project creation, preset saving, local persistence, and media previews.
+- Add or maintain a zero-cost test checklist for UI and gateway status.
+- Fix any reproducible build, browser-console, or function errors before adding major features.
+
+### P1 — Persistent project and media foundation
+- Design authenticated project records and durable media storage.
+- Define project ownership, media metadata, file size/type rules, and retention/deletion behavior.
+- Preserve the current local workflow while adding cloud persistence deliberately.
+
+### P2 — Secure multi-user foundation
+- Add authentication, authorization, and per-user project isolation.
+- Add server-side quotas, request validation, rate limits, and abuse controls before public access.
+
+### P3 — Provider verification and cost controls
+- Verify each provider workflow individually with small approved tests when credits/budget are available.
+- Record actual provider model, input constraints, output format, latency, and cost.
+- Add usage metering and clear user-facing failure/status messages.
+
+### P4 — Customer-ready release
+- Complete security, privacy, retention, accessibility, and responsive testing.
+- Add billing only after usage metering and provider costs are reliable.
+- Conduct a controlled private beta before public launch.
+
+## Immediate next milestone
+
+Complete a no-cost baseline audit of the current app and document any defects. Do not spend provider credits. Use the results to define the first implementation task for persistent project/media storage.
