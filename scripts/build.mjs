@@ -3,7 +3,13 @@ import { resolve } from "node:path";
 
 const root = process.cwd();
 const output = resolve(root, "dist");
-const frontendFiles = ["index.html", "styles.css", "app.js", "ai-studio.js"];
+const frontendFiles = [
+  "index.html",
+  "agnes-video.html",
+  "styles.css",
+  "app.js",
+  "ai-studio.js"
+];
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
