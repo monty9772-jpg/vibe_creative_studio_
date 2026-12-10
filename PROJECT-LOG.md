@@ -125,3 +125,14 @@ This is a working prototype, not yet ready for public customer access. It does n
 ## Immediate next milestone
 
 Complete a no-cost baseline audit of the current app and document any defects. Do not spend provider credits. Use the results to define the first implementation task for persistent project/media storage.
+
+
+## 2026-12-10 — Agnes Video 2.5 Flash integration
+
+- Added a separate Netlify Function at netlify/functions/agnes-video.mjs; existing ai-gateway.mjs and current fal / ElevenLabs / Sync Labs workflows remain unchanged.
+- Added agnes-studio.js and loaded it from index.html.
+- Added Agnes Video 2.5 Flash text-to-video and still-image keyframe workflows, 4–12 second duration selection, 720P output, aspect-ratio selection for text-to-video, asynchronous job polling, and completed-video preview/link.
+- API credentials are read only from the server-side AGNES_API_KEY environment variable; never place the key in browser code or GitHub.
+- Before the first production test, add AGNES_API_KEY to Netlify site vibe-ai-creative-studio2 (Functions/runtime scope, Production and Deploy Previews as needed), then trigger a deploy.
+- Agnes API reference: https://github.com/AgnesAI-Labs/skills/tree/main/agnes-ai-models. The Flash model's 720P $0/second rate is documented as a limited-time promotion; confirm current account terms before customer use.
+- Status: code committed; deployment and live generation test pending environment-secret configuration.
