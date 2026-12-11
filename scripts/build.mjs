@@ -8,7 +8,9 @@ const frontendFiles = [
   "agnes-video.html",
   "styles.css",
   "app.js",
-  "ai-studio.js"
+  "ai-studio.js",
+  "agnes-studio.js",
+  "video-lab.js"
 ];
 
 await rm(output, { recursive: true, force: true });

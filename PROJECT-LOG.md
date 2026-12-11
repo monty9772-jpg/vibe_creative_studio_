@@ -142,3 +142,16 @@ Complete a no-cost baseline audit of the current app and document any defects. D
 - Added a self-contained Agnes Video Studio page at /agnes-video.html with inline frontend logic, removing the dependency on a separately deployed JavaScript asset.
 - Uses the existing /.netlify/functions/agnes-video endpoint and AGNES_API_KEY Netlify environment variable. Includes text-to-video and image-to-video, 4–12 second durations, status polling, preview, and MP4 link.
 - Deployment and live API-key status remain pending verification.
+
+
+## 2026-12-10 — Native Video Lab catalog and workflow architecture
+
+- Added a Video Lab navigation item inside the main VIBE dashboard; this is not a separate application or separate destination.
+- Added Wan2GP (current project name WanGP), Open-Sora 2.0, the LTX-2 family (LTX-2.5 identified as the current recommended release), and HunyuanVideo to the generation-engine catalog.
+- Added Remotion and Hyperframes as composition/rendering tools, not as AI video-generation models.
+- Included the existing Agnes Video 2.5 Flash and fal Kling 3 Pro integrations in the catalog so existing and planned capabilities are visible together.
+- Added model selection preference in browser localStorage; selecting a model does not trigger a paid request or imply that its runtime is connected.
+- Corrected the production build manifest to publish both agnes-studio.js (already referenced by index.html) and video-lab.js.
+- Architecture decision: Netlify remains the dashboard/API gateway. Open-weight video models require hosted GPU inference or a separately hosted WanGP runtime; Remotion/Hyperframes require a dedicated render worker. Do not run GPU inference or full browser rendering inside short-lived Netlify Functions.
+- Not yet implemented: live WanGP connection, Open-Sora inference endpoint, LTX/Hunyuan hosted model adapters, Remotion render worker, Hyperframes render worker, shared media storage, and automatic provider failover. No paid generation request was submitted as part of this change.
+- Reference documentation: WanGP https://wangp.video/ ; Open-Sora https://github.com/hpcaitech/Open-Sora ; LTX-2 https://github.com/Lightricks/LTX-2 ; HunyuanVideo https://github.com/Tencent-Hunyuan/HunyuanVideo ; Remotion https://www.remotion.dev/ ; Hyperframes https://hyperframes.app/ .
