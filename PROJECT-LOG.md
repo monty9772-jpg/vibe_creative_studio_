@@ -155,3 +155,12 @@ Complete a no-cost baseline audit of the current app and document any defects. D
 - Architecture decision: Netlify remains the dashboard/API gateway. Open-weight video models require hosted GPU inference or a separately hosted WanGP runtime; Remotion/Hyperframes require a dedicated render worker. Do not run GPU inference or full browser rendering inside short-lived Netlify Functions.
 - Not yet implemented: live WanGP connection, Open-Sora inference endpoint, LTX/Hunyuan hosted model adapters, Remotion render worker, Hyperframes render worker, shared media storage, and automatic provider failover. No paid generation request was submitted as part of this change.
 - Reference documentation: WanGP https://wangp.video/ ; Open-Sora https://github.com/hpcaitech/Open-Sora ; LTX-2 https://github.com/Lightricks/LTX-2 ; HunyuanVideo https://github.com/Tencent-Hunyuan/HunyuanVideo ; Remotion https://www.remotion.dev/ ; Hyperframes https://hyperframes.app/ .
+
+
+## 2026-12-11 — Claude Video Generation Skill
+- Added a portable Claude Skill at `skills/vibe-video-generation/` for WanGP/Wan2GP and Open-Sora 2.0.
+- Added reference notes for WanGP API/MCP scope, Open-Sora deployment scope, and VIBE's Netlify control-plane/GPU-worker architecture.
+- Included asynchronous job lifecycle, idempotency, bounded retries, queue handling, spend ceilings, secrets management, durable output storage, troubleshooting, and implementation reporting.
+- Clarified that WanGP's Python/MCP interfaces are not automatically a public hosted REST API and Open-Sora's repository is not a hosted API.
+- A Claude-uploadable ZIP package was created separately. This repository commit does not install the skill into the Claude account; upload the ZIP through Claude's Skills interface.
+- No GPU host was provisioned, no provider credentials were added, and no paid generation test was submitted. This change adds operating instructions and references only.
